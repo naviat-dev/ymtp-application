@@ -1,0 +1,41 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "applications": {
+      "$uid": {
+        "$applicationId": {
+          ".write": "auth !== null && auth.uid === $uid && auth.token.firebase.sign_in_provider === 'anonymous' && !data.exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['firstName', 'lastName', 'email', 'phone', 'gender', 'ages', 'maritalStatus', 'studentCategory', 'country', 'branchName', 'pastorName', 'agreedToTerms', 'submittedAt']) && ((newData.child('studentCategory').val() === 'Returning Student - (You have taken some of the YMTP classes before)' && newData.child('courses').hasChildren()) || (newData.child('studentCategory').val() === 'New Student - ( This is your first time application for the program)' && !newData.child('courses').exists())) && ((newData.child('country').val() === 'United States' && newData.child('state').exists() && !newData.child('province').exists()) || (newData.child('country').val() === 'Canada' && newData.child('province').exists() && !newData.child('state').exists()) || (newData.child('country').val() === 'Caribbean /South America' && !newData.child('state').exists() && !newData.child('province').exists()))",
+          "firstName": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200" },
+          "lastName": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200" },
+          "email": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 254" },
+          "phone": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 50" },
+          "gender": { ".validate": "newData.val() === 'Male' || newData.val() === 'Female'" },
+          "ages": {
+            ".validate": "newData.hasChildren()",
+            "$index": {
+              ".validate": "($index === '0' || $index === '1' || $index === '2' || $index === '3' || $index === '4') && (newData.val() === '16 - 24' || newData.val() === '25 - 34' || newData.val() === '35 - 44' || newData.val() === '45 - 54' || newData.val() === '55 - Above')"
+            }
+          },
+          "maritalStatus": { ".validate": "newData.val() === 'Married' || newData.val() === 'Single'" },
+          "studentCategory": { ".validate": "newData.val() === 'Returning Student - (You have taken some of the YMTP classes before)' || newData.val() === 'New Student - ( This is your first time application for the program)'" },
+          "courses": {
+            ".validate": "newData.hasChildren()",
+            "$index": {
+              ".validate": "($index === '0' || $index === '1' || $index === '2' || $index === '3' || $index === '4') && (newData.val() === 'YMTP 100 - Principles of Prevailing Prayer' || newData.val() === 'YMTP 101 - Personal Spiritual Formation' || newData.val() === 'YMTP 102 - Brokenness, Holiness, & Wisdom' || newData.val() === 'YMTP 104 - Principles of Deliverance' || newData.val() === 'YMTP 105 - Revival Without Borders')"
+            }
+          },
+          "country": { ".validate": "newData.val() === 'United States' || newData.val() === 'Canada' || newData.val() === 'Caribbean /South America'" },
+          "state": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100" },
+          "province": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100" },
+          "branchName": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200" },
+          "pastorName": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200" },
+          "agreedToTerms": { ".validate": "newData.val() === true" },
+          "submittedAt": { ".validate": "newData.isNumber() && newData.val() === now" },
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}
