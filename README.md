@@ -1,6 +1,8 @@
 # YMTP application
 
-The site is static and can be hosted on GitHub Pages or another HTTPS host. It submits applications directly to Firebase Realtime Database; it does not require a separate application server.
+The site redirects visitors to the separately maintained [YMTP 2027 registration form](https://mfmym.org/institute/ymtp-application/). Do not deploy this redirect at that destination, as it would create a redirect loop.
+
+The remaining files contain the original static registration form. The setup and limitations below apply to that form, not to the redirect page.
 
 The application uses the original Google Form questions in a four-step registration and review flow. The ministry image and logo, design, and event details were supplied in the registration-page ZIP; confirm the event details before publishing.
 
